@@ -1,0 +1,46 @@
+msgid ""
+msgstr "Project-Id-Version: dv_low_stock_history\nContent-Type: text/plain; charset=UTF-8\nLanguage: en_US\n"
+
+msgctxt "Addons::name::dv_low_stock_history"
+msgid "DV: Low stock notification history"
+msgstr "DV: Low stock notification history"
+
+msgctxt "Addons::description::dv_low_stock_history"
+msgid "Adds a read-only notification history tab to the Cart-Power low stock add-on."
+msgstr "Adds a read-only notification history tab to the Cart-Power low stock add-on."
+
+msgctxt "Languages::dv_low_stock_history.tab"
+msgid "History"
+msgstr "History"
+
+msgctxt "Languages::dv_low_stock_history.product"
+msgid "Product"
+msgstr "Product"
+
+msgctxt "Languages::dv_low_stock_history.amount"
+msgid "Stock at sending, pcs."
+msgstr "Stock at sending, pcs."
+
+msgctxt "Languages::dv_low_stock_history.pieces_per_m2"
+msgid "Pieces per m²"
+msgstr "Pieces per m²"
+
+msgctxt "Languages::dv_low_stock_history.square_meters"
+msgid "Stock at sending, m²"
+msgstr "Stock at sending, m²"
+
+msgctxt "Languages::dv_low_stock_history.sent_at"
+msgid "Sent at"
+msgstr "Sent at"
+
+msgctxt "Languages::dv_low_stock_history.m2"
+msgid "m²"
+msgstr "m²"
+
+msgctxt "Languages::dv_low_stock_history.no_items"
+msgid "No notifications have been sent since the history was enabled."
+msgstr "No notifications have been sent since the history was enabled."
+
+msgctxt "Languages::dv_low_stock_history.note"
+msgid "The history contains notifications sent since [date]. Stock and square meters are recorded at the moment of sending."
+msgstr "The history contains notifications sent since [date]. Stock and square meters are recorded at the moment of sending."

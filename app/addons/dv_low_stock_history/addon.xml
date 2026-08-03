@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<addon scheme="3.0">
+    <id>dv_low_stock_history</id>
+    <version>1.0.0</version>
+    <priority>1410</priority>
+    <status>active</status>
+    <default_language>en</default_language>
+
+    <author>
+        <name>DV Keramik</name>
+    </author>
+
+    <supplier>DV Keramik</supplier>
+
+    <compatibility>
+        <dependencies>cp_low_stock_categories</dependencies>
+    </compatibility>
+</addon>
