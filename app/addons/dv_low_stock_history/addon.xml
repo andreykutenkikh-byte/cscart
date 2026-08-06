@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <addon scheme="3.0">
     <id>dv_low_stock_history</id>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <priority>1410</priority>
     <status>active</status>
     <default_language>en</default_language>
@@ -15,4 +15,16 @@
     <compatibility>
         <dependencies>cp_low_stock_categories</dependencies>
     </compatibility>
+
+    <queries>
+        <item for="install">
+            CREATE TABLE IF NOT EXISTS `?:dv_low_stock_warehouse_scope` (
+                `company_id` int unsigned NOT NULL,
+                `warehouse_ids` varchar(255) NOT NULL DEFAULT '',
+                `updated_at` int unsigned NOT NULL DEFAULT 0,
+                PRIMARY KEY (`company_id`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+        </item>
+        <item for="uninstall">DROP TABLE IF EXISTS `?:dv_low_stock_warehouse_scope`;</item>
+    </queries>
 </addon>

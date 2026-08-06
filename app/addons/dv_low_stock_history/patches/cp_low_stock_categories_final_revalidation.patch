@@ -1,0 +1,13 @@
+--- a/app/addons/cp_low_stock_categories/func.php
++++ b/app/addons/cp_low_stock_categories/func.php
+@@ -142,3 +142,10 @@ function fn_cp_low_stock_categories_cron_send_notify()
+     foreach ($queue_items as $item) {
++        if (function_exists('fn_dv_low_stock_history_prepare_notification_queue_item')) {
++            $item = fn_dv_low_stock_history_prepare_notification_queue_item($item);
++            if ($item === null) {
++                continue;
++            }
++        }
++
+         if (!empty($item['product_id'])) {
+             $company_id = db_get_field('SELECT company_id FROM ?:products WHERE product_id = ?i', $item['product_id']);

@@ -7,7 +7,7 @@ msgstr "DV: История уведомлений о низких остатка
 
 msgctxt "Addons::description::dv_low_stock_history"
 msgid "Adds a read-only notification history tab to the Cart-Power low stock add-on."
-msgstr "Добавляет вкладку истории рассылки в модуль Cart-Power уведомлений о низких остатках."
+msgstr "Добавляет историю рассылки и безопасный учёт выбранных складов в модуль Cart-Power уведомлений о низких остатках."
 
 msgctxt "Languages::dv_low_stock_history.tab"
 msgid "History"
@@ -44,3 +44,35 @@ msgstr "После включения истории уведомления ещ
 msgctxt "Languages::dv_low_stock_history.note"
 msgid "The history contains notifications sent since [date]. Stock and square meters are recorded at the moment of sending."
 msgstr "В истории отображаются уведомления, отправленные начиная с [date]. Остаток в штуках и квадратных метрах фиксируется на момент отправки."
+
+msgctxt "Languages::dv_low_stock_history.warehouses_tab"
+msgid "Warehouses"
+msgstr "Склады"
+
+msgctxt "Languages::dv_low_stock_history.monitored_warehouses"
+msgid "Warehouses used for stock calculation"
+msgstr "Склады для расчёта остатка"
+
+msgctxt "Languages::dv_low_stock_history.warehouses_note"
+msgid "The notification threshold, queue and email stock are calculated only from the sum at the selected warehouses. Changing the selection establishes a baseline without sending emails; notifications start after a subsequent stock threshold transition."
+msgstr "Порог уведомления, очередь и остаток в письме рассчитываются только по сумме остатков на выбранных складах. При смене списка текущий остаток фиксируется как исходное состояние без отправки писем; уведомления начнутся после следующего перехода остатка через порог."
+
+msgctxt "Languages::dv_low_stock_history.no_active_warehouses"
+msgid "No active warehouses are available for this storefront."
+msgstr "Для этой витрины нет доступных активных складов."
+
+msgctxt "Languages::dv_low_stock_history.select_storefront"
+msgid "Select a storefront before configuring warehouses."
+msgstr "Перед настройкой складов выберите витрину."
+
+msgctxt "Languages::dv_low_stock_history.warehouse_required"
+msgid "Select at least one active warehouse. The previous setting has been preserved."
+msgstr "Выберите хотя бы один активный склад. Предыдущее значение сохранено."
+
+msgctxt "Languages::dv_low_stock_history.warehouse_save_failed"
+msgid "Warehouse settings could not be saved. No queue changes were applied."
+msgstr "Не удалось сохранить настройки складов. Изменения очереди отменены."
+
+msgctxt "Languages::dv_low_stock_history.warehouses_saved"
+msgid "Warehouse stock scope saved: [warehouses]. Current stock was recorded without emails. Baseline states created: [baseline]; obsolete states resolved: [resolved]."
+msgstr "Склады для учёта сохранены: [warehouses]. Текущие остатки зафиксированы без писем. Создано исходных состояний: [baseline]; закрыто старых состояний: [resolved]."

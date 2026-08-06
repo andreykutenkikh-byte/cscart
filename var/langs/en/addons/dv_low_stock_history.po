@@ -7,7 +7,7 @@ msgstr "DV: Low stock notification history"
 
 msgctxt "Addons::description::dv_low_stock_history"
 msgid "Adds a read-only notification history tab to the Cart-Power low stock add-on."
-msgstr "Adds a read-only notification history tab to the Cart-Power low stock add-on."
+msgstr "Adds notification history and safe selected-warehouse stock scoping to the Cart-Power low stock add-on."
 
 msgctxt "Languages::dv_low_stock_history.tab"
 msgid "History"
@@ -44,3 +44,35 @@ msgstr "No notifications have been sent since the history was enabled."
 msgctxt "Languages::dv_low_stock_history.note"
 msgid "The history contains notifications sent since [date]. Stock and square meters are recorded at the moment of sending."
 msgstr "The history contains notifications sent since [date]. Stock and square meters are recorded at the moment of sending."
+
+msgctxt "Languages::dv_low_stock_history.warehouses_tab"
+msgid "Warehouses"
+msgstr "Warehouses"
+
+msgctxt "Languages::dv_low_stock_history.monitored_warehouses"
+msgid "Warehouses used for stock calculation"
+msgstr "Warehouses used for stock calculation"
+
+msgctxt "Languages::dv_low_stock_history.warehouses_note"
+msgid "The notification threshold, queue and email stock are calculated only from the sum at the selected warehouses. Changing the selection establishes a baseline without sending emails; notifications start after a subsequent stock threshold transition."
+msgstr "The notification threshold, queue and email stock are calculated only from the sum at the selected warehouses. Changing the selection establishes a baseline without sending emails; notifications start after a subsequent stock threshold transition."
+
+msgctxt "Languages::dv_low_stock_history.no_active_warehouses"
+msgid "No active warehouses are available for this storefront."
+msgstr "No active warehouses are available for this storefront."
+
+msgctxt "Languages::dv_low_stock_history.select_storefront"
+msgid "Select a storefront before configuring warehouses."
+msgstr "Select a storefront before configuring warehouses."
+
+msgctxt "Languages::dv_low_stock_history.warehouse_required"
+msgid "Select at least one active warehouse. The previous setting has been preserved."
+msgstr "Select at least one active warehouse. The previous setting has been preserved."
+
+msgctxt "Languages::dv_low_stock_history.warehouse_save_failed"
+msgid "Warehouse settings could not be saved. No queue changes were applied."
+msgstr "Warehouse settings could not be saved. No queue changes were applied."
+
+msgctxt "Languages::dv_low_stock_history.warehouses_saved"
+msgid "Warehouse stock scope saved: [warehouses]. Current stock was recorded without emails. Baseline states created: [baseline]; obsolete states resolved: [resolved]."
+msgstr "Warehouse stock scope saved: [warehouses]. Current stock was recorded without emails. Baseline states created: [baseline]; obsolete states resolved: [resolved]."
