@@ -333,12 +333,32 @@ function fn_dv_low_stock_history_get_monitored_product_ids($company_id)
             . ' INNER JOIN ?:product_features_values AS pfv'
             . ' ON pfv.product_id = p.product_id'
             . ' AND pfv.feature_id = ?i AND pfv.lang_code = ?s'
-            . ' WHERE p.company_id = ?i AND (' . implode(' OR ', $category_condition) . ')',
+            . ' WHERE p.company_id = ?i AND p.status = ?s'
+            . ' AND (' . implode(' OR ', $category_condition) . ')',
             $feature_id,
             CART_LANGUAGE,
-            $company_id
+            $company_id,
+            'A'
         )
     );
+}
+
+/**
+ * Checks all fail-closed conditions for a low-stock notification.
+ */
+function fn_dv_low_stock_history_is_notification_eligible(
+    $product_status,
+    $tracked,
+    $threshold,
+    $amount
+) {
+    return $product_status === 'A'
+        && $tracked
+        && $threshold !== null
+        && $threshold > 0
+        && $amount !== null
+        && $amount > 0
+        && $amount < $threshold;
 }
 
 /**
@@ -367,10 +387,18 @@ function fn_dv_low_stock_history_decide_queue_status($current_status, $eligible,
 function fn_dv_low_stock_history_sync_product_queue($product_id, $baseline = false)
 {
     $product_id = (int) $product_id;
-    $company_id = (int) db_get_field(
-        'SELECT company_id FROM ?:products WHERE product_id = ?i',
+    $product = db_get_row(
+        'SELECT company_id, status FROM ?:products WHERE product_id = ?i',
         $product_id
     );
+    if (!$product) {
+        return [
+            'scoped' => false,
+            'action' => 'unchanged',
+        ];
+    }
+
+    $company_id = (int) $product['company_id'];
     $amount = fn_dv_low_stock_history_get_monitored_amount($product_id, $company_id);
 
     if ($amount === null) {
@@ -382,11 +410,12 @@ function fn_dv_low_stock_history_sync_product_queue($product_id, $baseline = fal
 
     $threshold = fn_dv_low_stock_history_compare_thresholds($product_id, $company_id);
     $tracked = fn_dv_low_stock_history_is_product_tracked($product_id);
-    $eligible = $tracked
-        && $threshold !== null
-        && $threshold > 0
-        && $amount > 0
-        && $amount < $threshold;
+    $eligible = fn_dv_low_stock_history_is_notification_eligible(
+        $product['status'],
+        $tracked,
+        $threshold,
+        $amount
+    );
 
     $queue_item = db_get_row(
         'SELECT queue_id, status, amount, threshold'
@@ -453,6 +482,7 @@ function fn_dv_low_stock_history_sync_product_queue($product_id, $baseline = fal
         'action'       => $action,
         'product_id'   => $product_id,
         'company_id'   => $company_id,
+        'product_status' => $product['status'],
         'amount'       => $amount,
         'threshold'    => $threshold,
         'eligible'     => $eligible,

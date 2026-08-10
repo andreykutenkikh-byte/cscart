@@ -32,4 +32,36 @@ foreach ($checks as $index => $check) {
     }
 }
 
+$eligibility_checks = [
+    ['A', true, 80, 15, true],
+    ['D', true, 80, 15, false],
+    ['H', true, 80, 15, false],
+    ['A', false, 80, 15, false],
+    ['A', true, null, 15, false],
+    ['A', true, 0, 15, false],
+    ['A', true, 80, 0, false],
+    ['A', true, 80, -1, false],
+    ['A', true, 80, 80, false],
+    ['A', true, 80, 81, false],
+];
+
+foreach ($eligibility_checks as $index => $check) {
+    [$status, $tracked, $threshold, $amount, $expected] = $check;
+    $actual = fn_dv_low_stock_history_is_notification_eligible(
+        $status,
+        $tracked,
+        $threshold,
+        $amount
+    );
+    if ($actual !== $expected) {
+        fwrite(STDERR, sprintf(
+            "Eligibility check %d failed: expected %s, got %s\n",
+            $index + 1,
+            var_export($expected, true),
+            var_export($actual, true)
+        ));
+        exit(1);
+    }
+}
+
 echo "DV low stock warehouse isolated checks passed.\n";
