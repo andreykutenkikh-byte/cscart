@@ -33,6 +33,8 @@ No layout, block, or cache change is part of this Git branch. Those actions belo
 
 There is one trigger and one standard Call Requests form. The trigger keeps the existing `shapkaobratniizvonok` Yandex Metrica goal. Phone clicks keep the existing `click_phone` goal. The three legacy triggers had different block IDs and dialog titles, but did not persist a city or route requests to different handlers.
 
+The visible trigger uses the compact label **Обратный звонок**. On tablet and mobile it shares the existing contacts row without a filled button background; the mobile rows remain `44px` high, so the callback does not add another row to the header.
+
 ## Rollback
 
 1. Re-enable the old phone blocks `5009`, `5010`, and `5011` in their original two-column grids.

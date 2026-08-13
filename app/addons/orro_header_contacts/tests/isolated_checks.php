@@ -33,6 +33,7 @@ $checks = [
     'Khabarovsk phone is normalized' => substr_count($template, 'tel:+79141803618') === 1,
     'Exactly one callback popup is rendered' => substr_count($template, 'common/popupbox.tpl') === 1,
     'Standard Call Requests endpoint is reused' => substr_count($template, 'call_requests.request?') === 1,
+    'Compact callback label is used' => strpos($template, 'link_text=__("orro_header_contacts.callback_short")') !== false,
     'Call Requests availability is respected' => strpos($template, '$addons.call_requests.status == "A"') !== false,
     'Phone links have accessible names' => substr_count($template, 'aria-label="{__("orro_header_contacts.call_') === 3,
     'Phone analytics goal is preserved' => substr_count($template, "'click_phone'") === 3,
@@ -41,7 +42,7 @@ $checks = [
         && strpos($template, 'hidden-tablet') === false,
     'No hostname-based isolation is used' => strpos($template, 'location.hostname') === false,
     'Tablet contacts use a dedicated row' => strpos($styles, '(min-width: 768px) and (max-width: 960px)') !== false,
-    'Mobile layout stays two by two' => strpos($styles, 'grid-template-rows: repeat(2, minmax(52px, auto))') !== false,
+    'Mobile layout stays compact and two by two' => strpos($styles, 'grid-template-rows: repeat(2, 44px)') !== false,
     'Keyboard focus is forced over the legacy theme reset' => substr_count($styles, 'outline: 2px solid @links !important') === 2,
     'Styles are namespaced' => $styles_are_namespaced,
 ];

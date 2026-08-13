@@ -23,6 +23,7 @@
         <item lang="en" id="orro_header_contacts.call_moscow">Call the ORRO Mosaic Moscow office</item>
         <item lang="en" id="orro_header_contacts.call_novosibirsk">Call the ORRO Mosaic Novosibirsk office</item>
         <item lang="en" id="orro_header_contacts.call_khabarovsk">Call the ORRO Mosaic Khabarovsk office</item>
+        <item lang="en" id="orro_header_contacts.callback_short">Request a callback</item>
 
         <item lang="ru" id="block_orro_header_contacts">Контакты в шапке ORRO</item>
         <item lang="ru" id="orro_header_contacts.aria_label">Офисы ORRO Mosaic</item>
@@ -32,5 +33,6 @@
         <item lang="ru" id="orro_header_contacts.call_moscow">Позвонить в офис ORRO Mosaic в Москве</item>
         <item lang="ru" id="orro_header_contacts.call_novosibirsk">Позвонить в офис ORRO Mosaic в Новосибирске</item>
         <item lang="ru" id="orro_header_contacts.call_khabarovsk">Позвонить в офис ORRO Mosaic в Хабаровске</item>
+        <item lang="ru" id="orro_header_contacts.callback_short">Обратный звонок</item>
     </language_variables>
 </addon>

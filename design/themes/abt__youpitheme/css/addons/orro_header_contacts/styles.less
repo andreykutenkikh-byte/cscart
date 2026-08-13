@@ -127,14 +127,11 @@
             min-height: 36px;
             margin: 4px 6px;
             padding: 2px 8px;
-            border-radius: 4px;
-            background: @decorative;
-            color: @content_bg;
-            text-decoration: none;
+            color: @links;
+            text-decoration: underline;
 
             &:hover {
-                background: lighten(@decorative, 5%);
-                color: @content_bg;
+                color: lighten(@links, 7%);
             }
         }
     }
@@ -158,8 +155,8 @@
 
     .orro-header-contacts {
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        grid-template-rows: 60px;
-        height: 60px;
+        grid-template-rows: 52px;
+        height: 52px;
 
         &__office:nth-child(3) {
             border-top: 0;
@@ -195,22 +192,22 @@
     }
 
     .orro-header-contacts {
-        grid-template-rows: repeat(2, minmax(52px, auto));
+        grid-template-rows: repeat(2, 44px);
         height: auto;
-        min-height: 104px;
+        min-height: 88px;
 
         &__office {
-            min-height: 52px;
-            padding: 5px 6px;
+            min-height: 44px;
+            padding: 3px 5px;
         }
 
         &__callback {
-            min-height: 52px;
+            min-height: 44px;
         }
 
         &__callback-link {
             min-height: 44px;
-            margin: 4px 6px;
+            margin: 0 4px;
         }
     }
 }

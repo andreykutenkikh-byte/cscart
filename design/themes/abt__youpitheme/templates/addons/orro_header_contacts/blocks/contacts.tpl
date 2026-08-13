@@ -35,7 +35,7 @@
             {$obj_id = $block.snapping_id|default:0}
             {include file="common/popupbox.tpl"
                 href="call_requests.request?obj_prefix={$obj_prefix}&obj_id={$obj_id}"
-                link_text=__("call_requests.request_call")
+                link_text=__("orro_header_contacts.callback_short")
                 text=__("call_requests.request_call")
                 id="call_request_{$obj_prefix}{$obj_id}"
                 link_meta="orro-header-contacts__callback-link"
