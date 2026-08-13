@@ -1,0 +1,211 @@
+.orro-header-contacts-grid {
+    box-sizing: border-box;
+}
+
+.orro-header-contacts,
+.orro-header-contacts *,
+.orro-header-callback,
+.orro-header-callback * {
+    box-sizing: border-box;
+}
+
+.orro-header-contacts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: 90px;
+    width: 100%;
+    height: 90px;
+    min-width: 0;
+    color: @font;
+
+    &__office {
+        display: flex;
+        min-width: 0;
+        padding: 7px 8px 5px;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    &__office + &__office {
+        border-left: 1px solid fade(@font, 12%);
+    }
+
+    &__city {
+        display: block;
+        width: 100%;
+        overflow: hidden;
+        color: @light-color-40;
+        font-size: 11px;
+        line-height: 15px;
+        text-align: center;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__phone {
+        display: block;
+        color: @font;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 22px;
+        letter-spacing: 0;
+        text-align: center;
+        text-decoration: none;
+        white-space: nowrap;
+
+        &:hover {
+            color: @links;
+            text-decoration: none;
+        }
+
+        &:focus,
+        &:focus-visible {
+            outline: 2px solid @links !important;
+            outline-offset: 2px;
+        }
+    }
+
+    .fixed-top & {
+        grid-template-rows: 64px;
+        height: 64px;
+    }
+}
+
+.orro-header-callback {
+    display: flex;
+    float: right;
+    height: 28px;
+    margin-right: 14px;
+    align-items: center;
+
+    &__link {
+        display: inline-flex;
+        min-height: 28px;
+        padding: 0 6px;
+        color: @links;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 16px;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        text-decoration: underline;
+        white-space: nowrap;
+
+        &:hover {
+            color: lighten(@links, 7%);
+        }
+
+        &:focus,
+        &:focus-visible {
+            outline: 2px solid @links !important;
+            outline-offset: 1px;
+        }
+    }
+}
+
+@media (max-width: 1100px) {
+    .orro-header-contacts {
+        &__office {
+            padding: 3px 6px;
+        }
+
+        &__phone {
+            font-size: 13px;
+            line-height: 19px;
+        }
+    }
+}
+
+@media (min-width: 768px) and (max-width: 960px) {
+    .orro-header-contacts-grid {
+        float: none !important;
+        clear: both;
+        width: 100% !important;
+        margin-left: 0 !important;
+    }
+
+    .orro-header-contacts-grid ~ .ypi-cart-user-wrap {
+        position: absolute !important;
+        top: 30px;
+        right: 20px;
+        width: calc(43.75% - 26px) !important;
+        margin-left: 0 !important;
+    }
+
+    .orro-header-contacts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: 52px;
+        height: 52px;
+    }
+}
+
+@media (max-width: 767px) {
+    .orro-header-contacts-grid {
+        float: none !important;
+        clear: both;
+        width: 100% !important;
+        margin-left: 0 !important;
+        padding-top: 48px;
+    }
+
+    .orro-header-contacts-grid ~ .ypi-cart-user-wrap {
+        top: 30px;
+    }
+
+    .orro-header-contacts-grid ~ .ypi-cart-user-wrap .ty-icon,
+    .orro-header-contacts-grid ~ .ypi-cart-user-wrap .ty-account-info__title i.material-icons {
+        color: @font !important;
+    }
+
+    .orro-header-contacts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(2, 44px);
+        height: auto;
+        min-height: 88px;
+
+        &__office {
+            min-height: 44px;
+            padding: 3px 5px;
+        }
+
+        &__office:nth-child(3) {
+            grid-column-start: 1;
+            grid-column-end: -1;
+            border-top: 1px solid fade(@font, 12%);
+            border-left: 0;
+        }
+    }
+
+    .orro-header-callback {
+        margin-right: 6px;
+    }
+}
+
+@media (max-width: 360px) {
+    .orro-header-contacts {
+        &__office {
+            padding-right: 4px;
+            padding-left: 4px;
+        }
+
+        &__city {
+            font-size: 10px;
+        }
+
+        &__phone {
+            font-size: 12px;
+        }
+    }
+
+    .orro-header-callback {
+        margin-right: 2px;
+
+        &__link {
+            padding-right: 4px;
+            padding-left: 4px;
+            font-size: 10px;
+        }
+    }
+}
