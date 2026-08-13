@@ -3,14 +3,16 @@
 }
 
 .orro-header-contacts,
-.orro-header-contacts * {
+.orro-header-contacts *,
+.orro-header-callback,
+.orro-header-callback * {
     box-sizing: border-box;
 }
 
 .orro-header-contacts {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: 56px 34px;
+    grid-template-rows: 90px;
     width: 100%;
     height: 90px;
     min-width: 0;
@@ -64,28 +66,32 @@
         }
     }
 
-    &__callback {
-        display: flex;
-        grid-column-start: 1;
-        grid-column-end: -1;
-        min-width: 0;
-        border-top: 1px solid fade(@font, 12%);
-        align-items: center;
-        justify-content: center;
+    .fixed-top & {
+        grid-template-rows: 64px;
+        height: 64px;
     }
+}
 
-    &__callback-link {
+.orro-header-callback {
+    display: flex;
+    float: right;
+    height: 28px;
+    margin-right: 14px;
+    align-items: center;
+
+    &__link {
         display: inline-flex;
-        min-height: 30px;
-        padding: 0 10px;
+        min-height: 28px;
+        padding: 0 6px;
         color: @links;
-        font-size: 12px;
-        font-weight: 600;
+        font-size: 11px;
+        font-weight: 500;
         line-height: 16px;
         align-items: center;
         justify-content: center;
         text-align: center;
         text-decoration: underline;
+        white-space: nowrap;
 
         &:hover {
             color: lighten(@links, 7%);
@@ -101,39 +107,13 @@
 
 @media (max-width: 1100px) {
     .orro-header-contacts {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: repeat(2, 45px);
-
         &__office {
             padding: 3px 6px;
-        }
-
-        &__office:nth-child(3) {
-            border-top: 1px solid fade(@font, 12%);
-            border-left: 0;
-        }
-
-        &__callback {
-            grid-column: auto;
-            border-top: 1px solid fade(@font, 12%);
-            border-left: 1px solid fade(@font, 12%);
         }
 
         &__phone {
             font-size: 13px;
             line-height: 19px;
-        }
-
-        &__callback-link {
-            min-height: 36px;
-            margin: 4px 6px;
-            padding: 2px 8px;
-            color: @links;
-            text-decoration: underline;
-
-            &:hover {
-                color: lighten(@links, 7%);
-            }
         }
     }
 }
@@ -155,22 +135,9 @@
     }
 
     .orro-header-contacts {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         grid-template-rows: 52px;
         height: 52px;
-
-        &__office:nth-child(3) {
-            border-top: 0;
-            border-left: 1px solid fade(@font, 12%);
-        }
-
-        &__callback {
-            border-top: 0;
-        }
-
-        &__callback-link {
-            min-height: 44px;
-        }
     }
 }
 
@@ -193,6 +160,7 @@
     }
 
     .orro-header-contacts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-rows: repeat(2, 44px);
         height: auto;
         min-height: 88px;
@@ -202,14 +170,16 @@
             padding: 3px 5px;
         }
 
-        &__callback {
-            min-height: 44px;
+        &__office:nth-child(3) {
+            grid-column-start: 1;
+            grid-column-end: -1;
+            border-top: 1px solid fade(@font, 12%);
+            border-left: 0;
         }
+    }
 
-        &__callback-link {
-            min-height: 44px;
-            margin: 0 4px;
-        }
+    .orro-header-callback {
+        margin-right: 6px;
     }
 }
 
@@ -227,11 +197,15 @@
         &__phone {
             font-size: 12px;
         }
+    }
 
-        &__callback-link {
-            padding-right: 5px;
-            padding-left: 5px;
-            font-size: 11px;
+    .orro-header-callback {
+        margin-right: 2px;
+
+        &__link {
+            padding-right: 4px;
+            padding-left: 4px;
+            font-size: 10px;
         }
     }
 }

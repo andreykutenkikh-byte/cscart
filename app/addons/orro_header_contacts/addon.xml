@@ -3,7 +3,7 @@
     <id>orro_header_contacts</id>
     <name>ORRO Header Contacts</name>
     <description>Responsive contact block for the ORRO Mosaic storefront header.</description>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <priority>20000</priority>
     <position>0</position>
     <status>disabled</status>
@@ -16,6 +16,7 @@
 
     <language_variables>
         <item lang="en" id="block_orro_header_contacts">ORRO header contacts</item>
+        <item lang="en" id="block_orro_header_callback">ORRO callback link</item>
         <item lang="en" id="orro_header_contacts.aria_label">ORRO Mosaic offices</item>
         <item lang="en" id="orro_header_contacts.moscow">Moscow</item>
         <item lang="en" id="orro_header_contacts.novosibirsk">Novosibirsk</item>
@@ -26,6 +27,7 @@
         <item lang="en" id="orro_header_contacts.callback_short">Request a callback</item>
 
         <item lang="ru" id="block_orro_header_contacts">Контакты в шапке ORRO</item>
+        <item lang="ru" id="block_orro_header_callback">Обратный звонок ORRO</item>
         <item lang="ru" id="orro_header_contacts.aria_label">Офисы ORRO Mosaic</item>
         <item lang="ru" id="orro_header_contacts.moscow">Москва</item>
         <item lang="ru" id="orro_header_contacts.novosibirsk">Новосибирск</item>

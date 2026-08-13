@@ -7,4 +7,9 @@ $schema['orro_header_contacts'] = [
     'wrappers'  => 'blocks/wrappers',
 ];
 
+$schema['orro_header_callback'] = [
+    'templates' => 'addons/orro_header_contacts/blocks/callback.tpl',
+    'wrappers'  => 'blocks/wrappers',
+];
+
 return $schema;
