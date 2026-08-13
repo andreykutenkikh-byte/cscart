@@ -42,6 +42,9 @@ $checks = [
         && strpos($template, 'hidden-tablet') === false,
     'No hostname-based isolation is used' => strpos($template, 'location.hostname') === false,
     'Tablet contacts use a dedicated row' => strpos($styles, '(min-width: 768px) and (max-width: 960px)') !== false,
+    'Desktop callback spans all columns without LESS division' => strpos($styles, 'grid-column-start: 1') !== false
+        && strpos($styles, 'grid-column-end: -1') !== false
+        && strpos($styles, 'grid-column: 1 / -1') === false,
     'Mobile layout stays compact and two by two' => strpos($styles, 'grid-template-rows: repeat(2, 44px)') !== false,
     'Keyboard focus is forced over the legacy theme reset' => substr_count($styles, 'outline: 2px solid @links !important') === 2,
     'Styles are namespaced' => $styles_are_namespaced,
