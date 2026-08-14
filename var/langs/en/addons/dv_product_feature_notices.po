@@ -1,0 +1,182 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: dv_product_feature_notices\n"
+"PO-Revision-Date: 2026-08-14 00:00+1000\n"
+"Last-Translator: DV Keramik\n"
+"Language-Team: English\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "Addons::name::dv_product_feature_notices"
+msgid "DV: Conditional product notices"
+msgstr "DV: Conditional product notices"
+
+msgctxt "Addons::description::dv_product_feature_notices"
+msgid "Shows storefront-specific notices below the product gallery when configured product feature conditions match."
+msgstr "Shows storefront-specific notices below the product gallery when configured product feature conditions match."
+
+msgctxt "Languages::dv_product_feature_notices.menu_title"
+msgid "Conditional notices"
+msgstr "Conditional notices"
+
+msgctxt "Languages::dv_product_feature_notices.rule"
+msgid "Notice rule"
+msgstr "Notice rule"
+
+msgctxt "Languages::dv_product_feature_notices.new_rule"
+msgid "New notice rule"
+msgstr "New notice rule"
+
+msgctxt "Languages::dv_product_feature_notices.internal_name"
+msgid "Internal name"
+msgstr "Internal name"
+
+msgctxt "Languages::dv_product_feature_notices.internal_name_help"
+msgid "Visible to administrators only."
+msgstr "Visible to administrators only."
+
+msgctxt "Languages::dv_product_feature_notices.conditions"
+msgid "Conditions"
+msgstr "Conditions"
+
+msgctxt "Languages::dv_product_feature_notices.conditions_help"
+msgid "A rule with no conditions never matches. Deleted or unavailable features fail closed."
+msgstr "A rule with no conditions never matches. Deleted or unavailable features fail closed."
+
+msgctxt "Languages::dv_product_feature_notices.match_mode"
+msgid "Condition logic"
+msgstr "Condition logic"
+
+msgctxt "Languages::dv_product_feature_notices.match_all"
+msgid "All conditions"
+msgstr "All conditions"
+
+msgctxt "Languages::dv_product_feature_notices.match_any"
+msgid "Any condition"
+msgstr "Any condition"
+
+msgctxt "Languages::dv_product_feature_notices.notice_title"
+msgid "Notice title"
+msgstr "Notice title"
+
+msgctxt "Languages::dv_product_feature_notices.notice_content"
+msgid "Notice text"
+msgstr "Notice text"
+
+msgctxt "Languages::dv_product_feature_notices.feature"
+msgid "Product feature"
+msgstr "Product feature"
+
+msgctxt "Languages::dv_product_feature_notices.operator"
+msgid "Operator"
+msgstr "Operator"
+
+msgctxt "Languages::dv_product_feature_notices.operator.is_filled"
+msgid "Feature is filled"
+msgstr "Feature is filled"
+
+msgctxt "Languages::dv_product_feature_notices.operator.is_empty"
+msgid "Feature is empty"
+msgstr "Feature is empty"
+
+msgctxt "Languages::dv_product_feature_notices.operator.equals"
+msgid "Equals"
+msgstr "Equals"
+
+msgctxt "Languages::dv_product_feature_notices.operator.any_of"
+msgid "Any of the values"
+msgstr "Any of the values"
+
+msgctxt "Languages::dv_product_feature_notices.one_value_per_line"
+msgid "One value per line"
+msgstr "One value per line"
+
+msgctxt "Languages::dv_product_feature_notices.value_not_required"
+msgid "No value is required for this operator."
+msgstr "No value is required for this operator."
+
+msgctxt "Languages::dv_product_feature_notices.select_storefront"
+msgid "Select storefront"
+msgstr "Select storefront"
+
+msgctxt "Languages::dv_product_feature_notices.storefront_help"
+msgid "The rule is evaluated only on this storefront. Ownership cannot be changed after creation."
+msgstr "The rule is evaluated only on this storefront. Ownership cannot be changed after creation."
+
+msgctxt "Languages::dv_product_feature_notices.deleted_feature_option"
+msgid "Unavailable feature #[id]"
+msgstr "Unavailable feature #[id]"
+
+msgctxt "Languages::dv_product_feature_notices.deleted_variant_option"
+msgid "Unavailable value #[id]"
+msgstr "Unavailable value #[id]"
+
+msgctxt "Languages::dv_product_feature_notices.feature_unavailable"
+msgid "Feature #[id] was deleted, disabled, or is unavailable to this storefront."
+msgstr "Feature #[id] was deleted, disabled, or is unavailable to this storefront."
+
+msgctxt "Languages::dv_product_feature_notices.variant_unavailable"
+msgid "A selected feature value was deleted or is unavailable."
+msgstr "A selected feature value was deleted or is unavailable."
+
+msgctxt "Languages::dv_product_feature_notices.internal_name_required"
+msgid "Enter an internal rule name."
+msgstr "Enter an internal rule name."
+
+msgctxt "Languages::dv_product_feature_notices.storefront_required"
+msgid "Select an available storefront."
+msgstr "Select an available storefront."
+
+msgctxt "Languages::dv_product_feature_notices.active_content_required"
+msgid "An active rule must contain notice text in the current language."
+msgstr "An active rule must contain notice text in the current language."
+
+msgctxt "Languages::dv_product_feature_notices.active_conditions_required"
+msgid "An active rule must contain at least one valid condition."
+msgstr "An active rule must contain at least one valid condition."
+
+msgctxt "Languages::dv_product_feature_notices.condition_value_required"
+msgid "Select or enter a value for every Equals or Any of the values condition."
+msgstr "Select or enter a value for every Equals or Any of the values condition."
+
+msgctxt "Languages::dv_product_feature_notices.invalid_operator"
+msgid "A condition contains an unsupported operator."
+msgstr "A condition contains an unsupported operator."
+
+msgctxt "Languages::dv_product_feature_notices.invalid_number"
+msgid "Enter a valid number. Both comma and dot decimal separators are supported."
+msgstr "Enter a valid number. Both comma and dot decimal separators are supported."
+
+msgctxt "Languages::dv_product_feature_notices.rule_not_available"
+msgid "The rule does not exist or is not available on the selected storefront."
+msgstr "The rule does not exist or is not available on the selected storefront."
+
+msgctxt "Languages::dv_product_feature_notices.save_failed"
+msgid "The notice rule could not be saved. No partial changes were applied."
+msgstr "The notice rule could not be saved. No partial changes were applied."
+
+msgctxt "Languages::dv_product_feature_notices.saved"
+msgid "The notice rule has been saved."
+msgstr "The notice rule has been saved."
+
+msgctxt "Languages::dv_product_feature_notices.deleted"
+msgid "The notice rule has been deleted."
+msgstr "The notice rule has been deleted."
+
+msgctxt "Languages::dv_product_feature_notices.delete_failed"
+msgid "The notice rule could not be deleted."
+msgstr "The notice rule could not be deleted."
+
+msgctxt "Languages::dv_product_feature_notices.positions_saved"
+msgid "Rule positions have been saved."
+msgstr "Rule positions have been saved."
+
+msgctxt "Languages::privilege.view_dv_product_feature_notices"
+msgid "View conditional product notices"
+msgstr "View conditional product notices"
+
+msgctxt "Languages::privilege.manage_dv_product_feature_notices"
+msgid "Manage conditional product notices"
+msgstr "Manage conditional product notices"
