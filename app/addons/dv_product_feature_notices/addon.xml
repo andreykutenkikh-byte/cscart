@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<addon scheme="3.0">
+    <id>dv_product_feature_notices</id>
+    <version>1.0.0</version>
+    <priority>1420</priority>
+    <position>0</position>
+    <status>disabled</status>
+    <default_language>en</default_language>
+
+    <author>
+        <name>DV Keramik</name>
+    </author>
+
+    <supplier>DV Keramik</supplier>
+
+    <queries>
+        <item for="install">
+            CREATE TABLE IF NOT EXISTS `?:dv_product_feature_notice_rules` (
+                `rule_id` mediumint unsigned NOT NULL AUTO_INCREMENT,
+                `company_id` int unsigned NOT NULL DEFAULT 0,
+                `internal_name` varchar(255) NOT NULL DEFAULT '',
+                `status` char(1) NOT NULL DEFAULT 'D',
+                `match_mode` varchar(3) NOT NULL DEFAULT 'all',
+                `position` int unsigned NOT NULL DEFAULT 0,
+                `timestamp` int unsigned NOT NULL DEFAULT 0,
+                `updated_timestamp` int unsigned NOT NULL DEFAULT 0,
+                PRIMARY KEY (`rule_id`),
+                KEY `company_status_position` (`company_id`, `status`, `position`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+        </item>
+        <item for="install">
+            CREATE TABLE IF NOT EXISTS `?:dv_product_feature_notice_descriptions` (
+                `rule_id` mediumint unsigned NOT NULL DEFAULT 0,
+                `lang_code` char(2) NOT NULL DEFAULT '',
+                `title` varchar(255) NOT NULL DEFAULT '',
+                `content` mediumtext,
+                PRIMARY KEY (`rule_id`, `lang_code`),
+                KEY `lang_code` (`lang_code`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+        </item>
+        <item for="install">
+            CREATE TABLE IF NOT EXISTS `?:dv_product_feature_notice_conditions` (
+                `condition_id` mediumint unsigned NOT NULL AUTO_INCREMENT,
+                `rule_id` mediumint unsigned NOT NULL DEFAULT 0,
+                `feature_id` mediumint unsigned NOT NULL DEFAULT 0,
+                `operator` varchar(16) NOT NULL DEFAULT '',
+                `value` mediumtext,
+                `position` int unsigned NOT NULL DEFAULT 0,
+                PRIMARY KEY (`condition_id`),
+                KEY `rule_id` (`rule_id`),
+                KEY `feature_id` (`feature_id`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+        </item>
+        <item for="install">REPLACE INTO ?:privileges (privilege, is_default, section_id, group_id, is_view) VALUES ('view_dv_product_feature_notices', 'Y', 'products', 'products', 'Y');</item>
+        <item for="install">REPLACE INTO ?:privileges (privilege, is_default, section_id, group_id, is_view) VALUES ('manage_dv_product_feature_notices', 'Y', 'products', 'products', 'N');</item>
+
+        <item for="uninstall">DELETE FROM ?:usergroup_privileges WHERE privilege IN ('view_dv_product_feature_notices', 'manage_dv_product_feature_notices');</item>
+        <item for="uninstall">DELETE FROM ?:privileges WHERE privilege IN ('view_dv_product_feature_notices', 'manage_dv_product_feature_notices');</item>
+        <item for="uninstall">DROP TABLE IF EXISTS `?:dv_product_feature_notice_conditions`;</item>
+        <item for="uninstall">DROP TABLE IF EXISTS `?:dv_product_feature_notice_descriptions`;</item>
+        <item for="uninstall">DROP TABLE IF EXISTS `?:dv_product_feature_notice_rules`;</item>
+    </queries>
+</addon>
