@@ -48,4 +48,11 @@ dv_ab_video_assert(fn_dv_ab_video_banners_has_only_local_upload_types(['']), 'An
 dv_ab_video_assert(!fn_dv_ab_video_banners_has_only_local_upload_types(['url']), 'URL uploads must fail before fetching');
 dv_ab_video_assert(!fn_dv_ab_video_banners_has_only_local_upload_types([['server']]), 'Server-path uploads must fail closed');
 
+foreach ([1, 2, 3, 4, '1', '2', '3', '4'] as $columns) {
+    dv_ab_video_assert(fn_dv_ab_video_banners_normalize_desktop_columns($columns) === (int) $columns, 'Supported desktop widths must be accepted');
+}
+foreach ([null, '', 0, '0', 5, -1, '3px', '2.5', true, [], new stdClass()] as $columns) {
+    dv_ab_video_assert(fn_dv_ab_video_banners_normalize_desktop_columns($columns) === 0, 'Invalid widths must preserve category settings');
+}
+
 echo "All DV AB video banner isolated checks passed.\n";

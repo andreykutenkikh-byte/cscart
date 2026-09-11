@@ -4,7 +4,78 @@
     var requested = {};
     var configs = {};
     var observer = null;
+    var widthObserver = null;
+    var widthFrame = null;
+    var desktop = window.matchMedia('(min-width: 768px)');
     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function updateWidths() {
+        widthFrame = null;
+        $('.grid-list > .dv-ab-video-tile').each(function () {
+            var tile = this;
+            var $tile = $(tile);
+            var $grid = $tile.parent();
+            var $product = $grid.children('.col-tile').not('.bnw-x1, .bnw-x2, .dv-ab-video-tile').first();
+            var columns = $tile.data('caDvAbVideoColumns');
+
+            if (!desktop.matches || !columns || !$product.length) {
+                $tile.removeClass('dv-ab-video-tile--sized');
+                tile.style.removeProperty('--dv-ab-video-tile-width');
+                return;
+            }
+
+            var gridWidth = $grid.width();
+            var productWidth = $product.outerWidth();
+            if (!gridWidth || !productWidth) {
+                $tile.removeClass('dv-ab-video-tile--sized');
+                tile.style.removeProperty('--dv-ab-video-tile-width');
+                return;
+            }
+
+            // Follow the theme's actual card size, including its responsive breakpoints.
+            var width = Math.min(productWidth * columns, gridWidth);
+            if (window.getComputedStyle(tile).boxSizing !== 'border-box') {
+                width -= $tile.outerWidth() - $tile.width();
+            }
+            tile.style.setProperty('--dv-ab-video-tile-width', width + 'px');
+            $tile.addClass('dv-ab-video-tile--sized');
+        });
+    }
+
+    function scheduleWidths() {
+        if (widthFrame === null) {
+            widthFrame = window.requestAnimationFrame(updateWidths);
+        }
+    }
+
+    function configureWidth($banner, config) {
+        var columns = Number(config.desktop_columns);
+        var $tile = $banner.closest('.col-tile');
+        var $grid = $tile.parent('.grid-list');
+        if ([1, 2, 3, 4].indexOf(columns) === -1 || !$grid.length) {
+            return;
+        }
+
+        $tile.addClass('dv-ab-video-tile').data('caDvAbVideoColumns', columns);
+        if ('ResizeObserver' in window) {
+            if (!widthObserver) {
+                widthObserver = new ResizeObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (!document.documentElement.contains(entry.target)) {
+                            widthObserver.unobserve(entry.target);
+                        }
+                    });
+                    scheduleWidths();
+                });
+            }
+            widthObserver.observe($grid[0]);
+            var product = $grid.children('.col-tile').not('.bnw-x1, .bnw-x2, .dv-ab-video-tile')[0];
+            if (product) {
+                widthObserver.observe(product);
+            }
+        }
+        scheduleWidths();
+    }
 
     function getBannerId(element) {
         var match = element.className.match(/(?:^|\s)dv-ab-video-banner-(\d+)(?:\s|$)/);
@@ -43,6 +114,8 @@
         if (!config || !config.url || $banner.data('caDvAbVideoReady')) {
             return;
         }
+
+        configureWidth($banner, config);
 
         var video = document.createElement('video');
         var source = document.createElement('source');
@@ -140,6 +213,7 @@
     }
 
     $.ceEvent('on', 'ce.commoninit', initialize);
+    $(window).on('resize.dvAbVideoBanners', scheduleWidths);
     $(function () {
         initialize($(document));
     });

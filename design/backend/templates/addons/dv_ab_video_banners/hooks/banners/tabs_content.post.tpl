@@ -47,6 +47,13 @@
         </div>
 
         <div class="control-group">
+            <label class="control-label">{__("dv_ab_video_banners.width_settings")}</label>
+            <div class="controls">
+                <a href="{"addons.update?addon=dv_ab_video_banners"|fn_url}" target="_blank" rel="noopener">{__("settings")}</a>
+            </div>
+        </div>
+
+        <div class="control-group">
             <label class="control-label" for="dv_ab_video_autoplay">{__("dv_ab_video_banners.autoplay")}</label>
             <div class="controls">
                 <input type="hidden" name="dv_ab_video[autoplay]" value="N" />

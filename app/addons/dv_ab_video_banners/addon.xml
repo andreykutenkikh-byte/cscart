@@ -3,7 +3,7 @@
     <id>dv_ab_video_banners</id>
     <name>DV: Uploaded videos for AB banners</name>
     <description>Adds locally uploaded MP4/WebM videos to AlexBranding banners without modifying vendor files.</description>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <priority>21000</priority>
     <position>0</position>
     <status>disabled</status>
@@ -37,6 +37,26 @@
                         <type>input</type>
                         <default_value>50</default_value>
                     </item>
+                    <item id="desktop_columns">
+                        <name>Video width on desktop, product cards</name>
+                        <translations>
+                            <item lang="ru" for="name">Ширина видео на компьютере, карточек товара</item>
+                        </translations>
+                        <type>selectbox</type>
+                        <default_value>0</default_value>
+                        <variants>
+                            <item id="0">
+                                <name>Use category settings</name>
+                                <translations>
+                                    <item lang="ru" for="name">Как в настройках категории</item>
+                                </translations>
+                            </item>
+                            <item id="1"><name>1</name></item>
+                            <item id="2"><name>2</name></item>
+                            <item id="3"><name>3</name></item>
+                            <item id="4"><name>4</name></item>
+                        </variants>
+                    </item>
                 </items>
             </section>
         </sections>
@@ -48,6 +68,7 @@
         <item lang="en" id="dv_ab_video_banners.file">Video file</item>
         <item lang="en" id="dv_ab_video_banners.file_help">MP4 or WebM. The video is shown only when this content type is selected.</item>
         <item lang="en" id="dv_ab_video_banners.current_file">Current file</item>
+        <item lang="en" id="dv_ab_video_banners.width_settings">Video width on desktop</item>
         <item lang="en" id="dv_ab_video_banners.autoplay">Autoplay muted</item>
         <item lang="en" id="dv_ab_video_banners.loop">Loop video</item>
         <item lang="en" id="dv_ab_video_banners.controls">Show video controls</item>
@@ -67,6 +88,7 @@
         <item lang="ru" id="dv_ab_video_banners.file">Видеофайл</item>
         <item lang="ru" id="dv_ab_video_banners.file_help">MP4 или WebM. Видео показывается только при выбранном типе контента «Видео».</item>
         <item lang="ru" id="dv_ab_video_banners.current_file">Текущий файл</item>
+        <item lang="ru" id="dv_ab_video_banners.width_settings">Ширина видео на компьютере</item>
         <item lang="ru" id="dv_ab_video_banners.autoplay">Автовоспроизведение без звука</item>
         <item lang="ru" id="dv_ab_video_banners.loop">Зациклить видео</item>
         <item lang="ru" id="dv_ab_video_banners.controls">Показывать элементы управления</item>

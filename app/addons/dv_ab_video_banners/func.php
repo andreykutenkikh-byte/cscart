@@ -97,6 +97,9 @@ function fn_dv_ab_video_banners_get_public(array $banner_ids, $company_id)
             'autoplay'  => $row['autoplay'],
             'loop'      => $row['loop'],
             'controls'  => $row['controls'],
+            'desktop_columns' => fn_dv_ab_video_banners_normalize_desktop_columns(
+                Registry::get('addons.dv_ab_video_banners.desktop_columns')
+            ),
         ];
     }
     unset($row);
@@ -397,6 +400,11 @@ function fn_dv_ab_video_banners_get_max_file_size_bytes()
 function fn_dv_ab_video_banners_normalize_fallback_data_type($data_type)
 {
     return in_array($data_type, ['url', 'blog', 'promotion'], true) ? $data_type : 'url';
+}
+
+function fn_dv_ab_video_banners_normalize_desktop_columns($columns)
+{
+    return in_array($columns, [1, 2, 3, 4, '1', '2', '3', '4'], true) ? (int) $columns : 0;
 }
 
 function fn_dv_ab_video_banners_has_only_local_upload_types($upload_types)
