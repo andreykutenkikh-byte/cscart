@@ -1,0 +1,130 @@
+<?xml version="1.0"?>
+<addon scheme="3.0">
+    <id>dv_ab_video_banners</id>
+    <name>DV: Uploaded videos for AB banners</name>
+    <description>Adds locally uploaded MP4/WebM videos to AlexBranding banners without modifying vendor files.</description>
+    <version>1.1.0</version>
+    <priority>21000</priority>
+    <position>0</position>
+    <status>disabled</status>
+    <default_language>ru</default_language>
+    <translations>
+        <item lang="ru" for="name">DV: Видео для баннеров AlexBranding</item>
+        <item lang="ru" for="description">Добавляет загружаемые MP4/WebM в баннеры AlexBranding без изменения файлов разработчика.</item>
+    </translations>
+
+    <compatibility>
+        <dependencies>banners,abt__youpitheme</dependencies>
+        <core_version>
+            <min>4.17.2</min>
+        </core_version>
+        <core_edition>ULTIMATE</core_edition>
+    </compatibility>
+
+    <settings edition_type="ROOT,ULT:VENDOR">
+        <sections>
+            <section id="general">
+                <name>General</name>
+                <translations>
+                    <item lang="ru" for="name">Основные настройки</item>
+                </translations>
+                <items>
+                    <item id="max_file_size_mb">
+                        <name>Maximum video size, MB</name>
+                        <translations>
+                            <item lang="ru" for="name">Максимальный размер видео, МБ</item>
+                        </translations>
+                        <type>input</type>
+                        <default_value>50</default_value>
+                    </item>
+                    <item id="desktop_columns">
+                        <name>Video width on desktop, product cards</name>
+                        <translations>
+                            <item lang="ru" for="name">Ширина видео на компьютере, карточек товара</item>
+                        </translations>
+                        <type>selectbox</type>
+                        <default_value>0</default_value>
+                        <variants>
+                            <item id="0">
+                                <name>Use category settings</name>
+                                <translations>
+                                    <item lang="ru" for="name">Как в настройках категории</item>
+                                </translations>
+                            </item>
+                            <item id="1"><name>1</name></item>
+                            <item id="2"><name>2</name></item>
+                            <item id="3"><name>3</name></item>
+                            <item id="4"><name>4</name></item>
+                        </variants>
+                    </item>
+                </items>
+            </section>
+        </sections>
+    </settings>
+
+    <language_variables>
+        <item lang="en" id="dv_ab_video_banners">Uploaded banner video</item>
+        <item lang="en" id="dv_ab_video_banners.content_type">Video</item>
+        <item lang="en" id="dv_ab_video_banners.file">Video file</item>
+        <item lang="en" id="dv_ab_video_banners.file_help">MP4 or WebM. The video is shown only when this content type is selected.</item>
+        <item lang="en" id="dv_ab_video_banners.current_file">Current file</item>
+        <item lang="en" id="dv_ab_video_banners.width_settings">Video width on desktop</item>
+        <item lang="en" id="dv_ab_video_banners.autoplay">Autoplay muted</item>
+        <item lang="en" id="dv_ab_video_banners.loop">Loop video</item>
+        <item lang="en" id="dv_ab_video_banners.controls">Show video controls</item>
+        <item lang="en" id="dv_ab_video_banners.remove">Delete uploaded video</item>
+        <item lang="en" id="dv_ab_video_banners.upload_required">Upload an MP4 or WebM file before selecting the Video content type.</item>
+        <item lang="en" id="dv_ab_video_banners.invalid_extension">Only MP4 and WebM videos are allowed.</item>
+        <item lang="en" id="dv_ab_video_banners.invalid_mime">The uploaded file is not a valid MP4 or WebM video.</item>
+        <item lang="en" id="dv_ab_video_banners.invalid_signature">The uploaded file contents do not match its video format.</item>
+        <item lang="en" id="dv_ab_video_banners.local_upload_only">Choose a local MP4 or WebM file. URL and server-path uploads are not allowed.</item>
+        <item lang="en" id="dv_ab_video_banners.file_too_large">The uploaded video exceeds the configured size limit.</item>
+        <item lang="en" id="dv_ab_video_banners.storage_error">The video could not be saved. The previous file was preserved.</item>
+        <item lang="en" id="dv_ab_video_banners.saved">Banner video was saved.</item>
+        <item lang="en" id="dv_ab_video_banners.removed">Banner video was deleted.</item>
+
+        <item lang="ru" id="dv_ab_video_banners">Загружаемое видео баннера</item>
+        <item lang="ru" id="dv_ab_video_banners.content_type">Видео</item>
+        <item lang="ru" id="dv_ab_video_banners.file">Видеофайл</item>
+        <item lang="ru" id="dv_ab_video_banners.file_help">MP4 или WebM. Видео показывается только при выбранном типе контента «Видео».</item>
+        <item lang="ru" id="dv_ab_video_banners.current_file">Текущий файл</item>
+        <item lang="ru" id="dv_ab_video_banners.width_settings">Ширина видео на компьютере</item>
+        <item lang="ru" id="dv_ab_video_banners.autoplay">Автовоспроизведение без звука</item>
+        <item lang="ru" id="dv_ab_video_banners.loop">Зациклить видео</item>
+        <item lang="ru" id="dv_ab_video_banners.controls">Показывать элементы управления</item>
+        <item lang="ru" id="dv_ab_video_banners.remove">Удалить загруженное видео</item>
+        <item lang="ru" id="dv_ab_video_banners.upload_required">Перед выбором типа «Видео» загрузите файл MP4 или WebM.</item>
+        <item lang="ru" id="dv_ab_video_banners.invalid_extension">Разрешены только видео MP4 и WebM.</item>
+        <item lang="ru" id="dv_ab_video_banners.invalid_mime">Загруженный файл не является корректным видео MP4 или WebM.</item>
+        <item lang="ru" id="dv_ab_video_banners.invalid_signature">Содержимое загруженного файла не соответствует его видеоформату.</item>
+        <item lang="ru" id="dv_ab_video_banners.local_upload_only">Выберите локальный файл MP4 или WebM. Загрузка по URL и с пути на сервере запрещена.</item>
+        <item lang="ru" id="dv_ab_video_banners.file_too_large">Размер видео превышает установленное ограничение.</item>
+        <item lang="ru" id="dv_ab_video_banners.storage_error">Не удалось сохранить видео. Предыдущий файл оставлен без изменений.</item>
+        <item lang="ru" id="dv_ab_video_banners.saved">Видео баннера сохранено.</item>
+        <item lang="ru" id="dv_ab_video_banners.removed">Видео баннера удалено.</item>
+    </language_variables>
+
+    <queries>
+        <item for="install"><![CDATA[
+            CREATE TABLE IF NOT EXISTS `?:dv_ab_video_banners` (
+                `banner_id` mediumint(8) unsigned NOT NULL,
+                `company_id` int(11) unsigned NOT NULL DEFAULT '0',
+                `status` char(1) NOT NULL DEFAULT 'N',
+                `file_path` varchar(255) NOT NULL DEFAULT '',
+                `original_name` varchar(255) NOT NULL DEFAULT '',
+                `mime_type` varchar(64) NOT NULL DEFAULT '',
+                `file_size` int(11) unsigned NOT NULL DEFAULT '0',
+                `autoplay` char(1) NOT NULL DEFAULT 'Y',
+                `loop` char(1) NOT NULL DEFAULT 'Y',
+                `controls` char(1) NOT NULL DEFAULT 'N',
+                `fallback_data_type` varchar(16) NOT NULL DEFAULT 'url',
+                `updated_at` int(11) unsigned NOT NULL DEFAULT '0',
+                PRIMARY KEY (`banner_id`),
+                KEY `company_status` (`company_id`, `status`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+        ]]></item>
+        <item for="uninstall"><![CDATA[
+            DROP TABLE IF EXISTS `?:dv_ab_video_banners`;
+        ]]></item>
+    </queries>
+</addon>
